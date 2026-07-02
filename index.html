@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voyage Luxe</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        * {margin: 0; padding: 0; box-sizing: border-box;}
+        body {font-family: 'Poppins', sans-serif; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh;}
+        .navbar {background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); padding: 1rem 2rem; box-shadow: 0 8px 32px rgba(0,0,0,0.1); display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100;}
+        .navbar h1 {color: #667eea; font-weight: 700;}
+        .nav-btn {background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 10px 24px; border-radius: 50px; cursor: pointer; font-weight: 600; margin-left: 10px;}
+        .page h2 {text-align: center; color: white; font-size: 2.5rem; margin: 2rem 0;}
+        #destination-list {display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding: 2rem; max-width: 1200px; margin: 0 auto;}
+        .card {background: white; border-radius: 20px; padding: 1.5rem; box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+        .card h3 {font-size: 1.5rem; margin-bottom: 0.5rem; color: #333;}
+        .card p {color: #666; margin-bottom: 1rem;}
+        .price {font-size: 1.8rem; font-weight: 700; color: #667eea; margin: 1rem 0;}
+        .book-btn, .pay-btn {width: 100%; background: linear-gradient(135deg, #667eea, #764ba2); color: white; border: none; padding: 12px; border-radius: 10px; font-size: 1rem; font-weight: 600; cursor: pointer;}
+        .pay-btn {background: linear-gradient(135deg, #00b09b, #96c93d); padding: 15px; margin-top: 1rem;}
+        .cancel-btn {width: 100%; background: #e0e0e0; color: #666; border: none; padding: 12px; border-radius: 10px; font-weight: 600; cursor: pointer; margin-top: 0.5rem;}
+        .detail-container {max-width: 1000px; margin: 2rem auto; background: white; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.2);}
+        .detail-container img {width: 100%; height: 400px; object-fit: cover;}
+        .detail-content {padding: 2rem;}
+        .payment-container {max-width: 900px; margin: 0 auto; padding: 2rem; display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;}
+        .booking-summary, .payment-form {background: white; padding: 2rem; border-radius: 20px;}
+        .payment-form input {width: 100%; padding: 12px; margin-bottom: 1rem; border: 2px solid #e0e0e0; border-radius: 10px;}
+        .card-row {display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;}
+        #payment-details {padding: 1rem; background: #f5f5f5; border-radius: 10px;}
+        #booking-list {max-width: 800px; margin: 0 auto; padding: 2rem;}
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <h1>Voyage Luxe</h1>
+        <div>
+            <button class="nav-btn" onclick="showSection('home')">Home</button>
+            <button class="nav-btn" onclick="showSection('bookings')">My Bookings</button>
+        </div>
+    </div>
+    <div id="home" class="page"><h2>Explore Luxury Destinations</h2><div id="destination-list"></div></div>
+    <div id="bookings" class="page" style="display: none;"><h2>My Bookings</h2><div id="booking-list"><div class="card"><p style="text-align: center; color: #666;">No bookings yet. Book your first trip!</p></div></div></div>
+    <div id="maldives-page" class="page" style="display: none;"><h2>Maldives</h2><div class="detail-container"><img src="https://images.unsplash.com/photo-1514282401047-d79a71a590e8?w=800" alt="Maldives"><div class="detail-content"><h3>Private Overwater Villas</h3><p>Experience luxury in crystal clear waters. Private villa with direct lagoon access, personal butler, and world-class spa.</p><div class="price">$5000</div><button class="book-btn" onclick="goToPayment(1)">Confirm Booking</button><button class="cancel-btn" onclick="showSection('home')">Back to Home</button></div></div></div>
+    <div id="swiss-alps-page" class="page" style="display: none;"><h2>Swiss Alps</h2><div class="detail-container"><img src="https://images.unsplash.com/photo-1521292270410-a8c4d716d518?w=800" alt="Swiss Alps"><div class="detail-content"><h3>Luxury Ski Chalets</h3><p>Breathtaking mountain views with private ski access. Cozy fireplace, hot tub, and gourmet dining included.</p><div class="price">$4200</div><button class="book-btn" onclick="goToPayment(2)">Confirm Booking</button><button class="cancel-btn" onclick="showSection('home')">Back to Home</button></div></div></div>
+    <div id="bali-page" class="page" style="display: none;"><h2>Bali</h2><div class="detail-container"><img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?w=800" alt="Bali"><div class="detail-content"><h3>5-Star Beach Resorts</h3><p>Exclusive beachfront resort with ancient temple tours, private pool villa, and traditional Balinese spa treatments.</p><div class="price">$3800</div><button class="book-btn" onclick="goToPayment(3)">Confirm Booking</button><button class="cancel-btn" onclick="showSection('home')">Back to Home</button></div></div></div>
+    <div id="payment" class="page" style="display: none;"><h2>Complete Your Payment</h2><div class="payment-container"><div class="booking-summary"><h3>Booking Summary</h3><div id="payment-details"></div></div><div class="payment-form"><h3>Card Details</h3><input type="text" placeholder="Card Number - 1234 5678 9012 3456"><div class="card-row"><input type="text" placeholder="MM/YY"><input type="text" placeholder="CVV"></div><input type="text" placeholder="Cardholder Name"><button class="pay-btn" onclick="processPayment()">Pay Now</button><button class="cancel-btn" onclick="showSection('home')">Cancel</button></div></div></div>
+    <script>
+        const destinations = [{id:1,name:"Maldives",price:"$5000",desc:"Private overwater villas",pageId:"maldives-page"},{id:2,name:"Swiss Alps",price:"$4200",desc:"Luxury ski chalets",pageId:"swiss-alps-page"},{id:3,name:"Bali",price:"$3800",desc:"5-star beach resorts",pageId:"bali-page"}];
+        let currentBooking=null; let bookings=[];
+        function showSection(sectionName){document.getElementById('home').style.display='none';document.getElementById('bookings').style.display='none';document.getElementById('payment').style.display='none';document.getElementById('maldives-page').style.display='none';document.getElementById('swiss-alps-page').style.display='none';document.getElementById('bali-page').style.display='none';document.getElementById(sectionName).style.display='block';}
+        function loadDestinations(){const list=document.getElementById('destination-list');list.innerHTML='';destinations.forEach(dest=>{list.innerHTML+=`<div class="card"><h3>${dest.name}</h3><p>${dest.desc}</p><p><strong>Price: ${dest.price}</strong></p><button class="book-btn" onclick="viewDestination(${dest.id})">View Details</button></div>`;});}
+        function viewDestination(id){const dest=destinations.find(d=>d.id===id);showSection(dest.pageId);}
+        function goToPayment(id){const dest=destinations.find(d=>d.id===id);currentBooking=dest;document.getElementById('payment-details').innerHTML=`<h4>${dest.name}</h4><p>${dest.desc}</p><div class="price">${dest.price}</div>`;showSection('payment');}
+        function processPayment(){if(!currentBooking)return;bookings.push(currentBooking);alert(`Payment Successful! 🎉\nYour booking for ${currentBooking.name} is confirmed.`);const bookingList=document.getElementById('booking-list');bookingList.innerHTML='';bookings.forEach(b=>{bookingList.innerHTML+=`<div class="card"><h3>Booked: ${b.name}</h3><p>${b.desc}</p><p><strong>Total: ${b.price}</strong></p></div>`;});currentBooking=null;showSection('bookings');}
+        loadDestinations();
+    </script>
+</body>
+</html>
